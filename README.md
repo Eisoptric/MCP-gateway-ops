@@ -26,6 +26,7 @@ Set `API_URL` to change the API origin (see `.env.example`), then restart `next 
 - Settings has the signed-in operator's own second steps: an authenticator app, and passkeys to add or remove. Having both means a lost device does not lock you out.
 - A passkey belongs to the API's `WEBAUTHN_RP_ID`, which is `eisoptric.com` in production, so one added in the customer console also works here and the other way round. The API still accepts one only from an origin in its `CORS_ORIGINS`. A passkey alone meets the API's requirement for an operator, and so does an authenticator app.
 - The API accepts a change authenticated by cookie only from an origin it trusts. `https://ops.eisoptric.com` and `http://localhost:3001` must be in the API's `CORS_ORIGINS`.
+- Every response carries `X-Robots-Tag: noindex, nofollow`, and every page a matching robots meta tag, so search engines leave the console out of their results.
 
 ## What it does
 
