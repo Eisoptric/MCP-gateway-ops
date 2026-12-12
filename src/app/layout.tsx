@@ -22,6 +22,8 @@ const notoSansTC = Noto_Sans_TC({
 export const metadata: Metadata = {
   title: "MCP Gateway Ops",
   description: "Eisoptric operator console for MCP Gateway",
+  // The operator console is for Eisoptric's own team, so search engines should not list it.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
