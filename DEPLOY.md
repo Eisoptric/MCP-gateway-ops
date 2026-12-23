@@ -1,6 +1,6 @@
 # Deploy to Google Cloud
 
-Pushing to `main` builds this app and deploys it to Cloud Run as `gateway-ops` in `eisoptric-prod`.
+The [deploy workflow](.github/workflows/deploy-cloud-run.yml) builds this app and deploys it to Cloud Run as `gateway-ops`. Start it by hand on `main` (**Actions → Deploy Ops to Cloud Run → Run workflow**); pushing does not deploy. Eisoptric's own deployment, in the project `eisoptric-prod`, has been stopped since December 2026. The addresses below are the ones it used: replace them with yours.
 
 GitHub signs in to Google Cloud with Workload Identity Federation. The provider trusts `main` of `Eisoptric/MCP-gateway-ops` only, so if this repository is renamed again, its binding on `github-deployer-dashboard` must be renamed too.
 
