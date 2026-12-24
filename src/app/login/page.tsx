@@ -36,12 +36,24 @@ interface Challenge {
   email: string;
 }
 
+const consoleOrigin = "https://ops.eisoptric.com";
+const urlControlOrBackslash = /[\u0000-\u001f\u007f\\]/;
+
 /** Only a path inside this console: `next` comes from the URL and must not lead elsewhere. */
 function safeNext(next: string | null) {
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/login")) {
+  if (!next || !next.startsWith("/") || urlControlOrBackslash.test(next)) {
     return "/overview";
   }
-  return next;
+
+  try {
+    const target = new URL(next, consoleOrigin);
+    if (target.origin !== consoleOrigin || target.pathname.startsWith("/login")) {
+      return "/overview";
+    }
+    return `${target.pathname}${target.search}${target.hash}`;
+  } catch {
+    return "/overview";
+  }
 }
 
 function detailOf(error: unknown): unknown {
